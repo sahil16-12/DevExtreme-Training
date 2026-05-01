@@ -1,0 +1,30 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+.form input {
+  margin: 5px;
+  padding: 5px;
+}
+
+button {
+  margin: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#dataContainer {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+#logs {
+  margin-top: 20px;
+  padding: 10px;
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid #000;
+  background: #f9f9f9;
+}

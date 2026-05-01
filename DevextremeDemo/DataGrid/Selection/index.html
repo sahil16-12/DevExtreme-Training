@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+    <link rel="stylesheet" href="./index.css" />
+
+    <!-- jQuery -->
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../../Scripts/dx.all.js"></script>
+
+    <script src="index.js"></script>
+</head>
+
+<body>
+    <h2>DevExtreme DataGrid - Selection Demo</h2>
+
+    <!-- Buttons to trigger selection methods -->
+    <div class="controls">
+        <button id="selectAll">Select All</button>
+        <button id="clearSelection">Clear Selection</button>
+        <button id="selectRows">Select Rows (1,3)</button>
+        <button id="getSelected">Get Selected Rows</button>
+
+        <!-- Toggle selectAllMode -->
+        <button id="toggleMode">Toggle SelectAllMode</button>
+    </div>
+
+    <!-- DataGrid container -->
+    <div id="gridContainer"></div>
+
+    <!-- Output -->
+    <div id="output"></div>
+</body>
+
+</html>

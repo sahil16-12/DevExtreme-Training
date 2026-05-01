@@ -1,0 +1,18 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+#grid {
+  margin-top: 20px;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}

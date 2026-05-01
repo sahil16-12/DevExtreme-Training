@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../../Scripts/dx.all.js"></script>
+</head>
+
+<body>
+
+    <p>Without Field Template</p>
+    <div id="selectBox1"></div>
+
+    <script>
+        $("#selectBox1").dxSelectBox({
+            dataSource: [
+                { id: 1, name: "John" },
+                { id: 2, name: "Jane" }
+            ],
+            displayExpr: "name",
+            valueExpr: "id",
+            value: 1
+        });
+    </script>
+
+    <p>With field template</p>
+    <div id="selectBox2"></div>
+
+    <script>
+        $("#selectBox2").dxSelectBox({
+            dataSource: [
+                { id: 1, name: "John" },
+                { id: 2, name: "Jane" }
+            ],
+            displayExpr: "name",
+            valueExpr: "id",
+            value: 1,
+
+            fieldTemplate: function (selectedItem, fieldElement) {
+                if (!selectedItem) return;
+
+                fieldElement.append(
+                    "<div style='color: red;'>👤 " + selectedItem.name + "</div>"
+                );
+            }
+        });
+    </script>
+</body>
+
+</html>

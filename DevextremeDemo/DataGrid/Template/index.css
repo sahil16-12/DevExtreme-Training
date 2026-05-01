@@ -1,0 +1,18 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+.highlight-cell {
+  font-weight: bold;
+  color: green;
+}
+
+.custom-row {
+  background-color: #f5f5f5;
+}
+
+.custom-header {
+  color: blue;
+  font-weight: bold;
+}

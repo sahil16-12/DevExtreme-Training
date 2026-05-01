@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../Content/dx.common.css" />
+    <link rel="stylesheet" href="../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../Scripts/dx.all.js"></script>
+
+</head>
+
+<body>
+
+    <div id="selectBox"></div>
+
+    <script>
+        $(function () {
+
+            $("#selectBox").dxSelectBox({
+                items: ["Apple", "Banana", "Mango"],
+                value: "Apple",
+
+                onKeyDown: function (e) {
+                    if (e.event.key === "Enter") {
+                        console.log("Blocked ArrowDown");
+                        e.handled = true; // stops internal navigation
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

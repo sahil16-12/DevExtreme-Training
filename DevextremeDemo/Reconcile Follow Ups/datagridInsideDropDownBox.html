@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../../Scripts/dx.all.js"></script>
+
+
+</head>
+
+<body>
+    <div id="dropDownBox"></div>
+
+    <script>
+        const data = [
+            { id: 1, name: "Sahil", role: "Admin" },
+            { id: 2, name: "Dharmik", role: "User" }
+        ];
+
+        $("#dropDownBox").dxDropDownBox({
+            dataSource: data,
+            valueExpr: "id",
+            displayExpr: "name",
+
+            contentTemplate: function (e) {
+                const $grid = $("<div>").dxDataGrid({
+                    dataSource: data,
+                    columns: ["id", "name", "role"],
+                    selection: { mode: "single" },
+
+                    onSelectionChanged: function (selectedItems) {
+                        const selected = selectedItems.selectedRowsData[0];
+                        e.component.option("value", selected.id);
+                        e.component.close();
+                    }
+                });
+
+                return $grid;
+            }
+        });
+    </script>
+</body>
+
+</html>

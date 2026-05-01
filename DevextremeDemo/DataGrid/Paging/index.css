@@ -1,0 +1,14 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+h2 {
+    margin-top: 40px;
+}
+
+#gridPaging,
+#gridVirtual,
+#gridInfinite {
+    margin-top: 10px;
+}

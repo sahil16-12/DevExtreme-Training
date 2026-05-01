@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../../Scripts/dx.all.js"></script>
+
+    <script src="index.js"></script>
+</head>
+
+<body>
+
+    <h2>DevExtreme dxTextBox Full Demo</h2>
+
+    <!-- TextBox Container -->
+    <div id="textBox"></div>
+
+    <hr>
+
+    <h3>Apply Masks</h3>
+
+    <button class="btn" onclick="removeMask()">No Mask (Default)</button>
+    <button class="btn" onclick="setPhoneMask()">Phone Mask</button>
+    <button class="btn" onclick="setDateMask()">Date Mask</button>
+    <button class="btn" onclick="setPanMask()">PAN Mask</button>
+    <button class="btn" onclick="setTimeMask()">Time Mask</button>
+
+
+    <h3>Methods Testing</h3>
+
+    <button class="btn" onclick="focusTextBox()">Focus</button>
+    <button class="btn" onclick="blurTextBox()">Blur</button>
+    <button class="btn" onclick="clearTextBox()">Clear</button>
+    <button class="btn" onclick="setValue()">Set Value</button>
+    <button class="btn" onclick="getValue()">Get Value</button>
+    <button class="btn" onclick="resetTextBox()">Reset</button>
+    <button class="btn" onclick="disableTextBox()">Disable</button>
+    <button class="btn" onclick="enableTextBox()">Enable</button>
+    <button class="btn" onclick="changeOption()">Change Option</button>
+    <button class="btn" onclick="repaint()">Repaint</button>
+    <button class="btn" onclick="dispose()">Dispose</button>
+
+    <hr>
+
+    <div id="log"></div>
+
+</body>
+
+</html>

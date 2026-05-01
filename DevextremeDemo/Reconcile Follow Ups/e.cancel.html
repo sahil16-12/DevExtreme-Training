@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../Content/dx.common.css" />
+    <link rel="stylesheet" href="../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../Scripts/dx.all.js"></script>
+</head>
+
+<body>
+
+    <div id="grid"></div>
+
+    <script>
+        $(function () {
+
+            $("#grid").dxDataGrid({
+                dataSource: [
+                    { id: 1, name: "Admin" },
+                    { id: 2, name: "User" }
+                ],
+                editing: {
+                    allowDeleting: true
+                },
+
+                onRowRemoving: function (e) {
+                    if (e.data.name === "Admin") {
+                        e.cancel = true; // cancels deletion
+                        console.log("Deletion blocked");
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

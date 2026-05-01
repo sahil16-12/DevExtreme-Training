@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- DevExtreme CSS -->
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+
+    <!-- jQuery -->
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+
+    <!-- DevExtreme JS -->
+    <script src="../../Scripts/dx.all.js"></script>
+</head>
+
+<body>
+    <div id="dateBox1"></div>
+    <div id="dateBox2"></div>
+
+    <script>
+        $(function () {
+
+            // Backend sends WRONG format
+            const wrongFormatDate = "20-12-2025"; // MM-yyyy-dd
+
+            // Backend sends CORRECT format
+            const correctFormatDate = "2024-12-25"; // yyyy-MM-dd
+
+
+            // ============================
+            // Case 1: WRONG FORMAT
+            // ============================
+            $("#dateBox1").dxDateBox({
+                type: "date",
+                dateSerializationFormat: "yyyy-MM-dd",
+                displayFormat: "MM-dd-yyyy",
+                value: wrongFormatDate,
+
+                onContentReady: function (e) {
+                    console.log("Wrong format value:", e.component.option("value"));
+                }
+            });
+
+
+            // ============================
+            // Case 2: CORRECT FORMAT
+            // ============================
+            $("#dateBox2").dxDateBox({
+                type: "date",
+                dateSerializationFormat: "yyyy-MM-dd",
+                displayFormat: "MM-dd-yyyy",
+                value: correctFormatDate,
+
+                onContentReady: function (e) {
+                    console.log("Correct format value:", e.component.option("value"));
+                }
+            });
+
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+#radioGroup {
+  margin-top: 20px;
+  max-width: 400px;
+}
+
+button {
+  margin: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#log {
+  margin-top: 20px;
+  padding: 10px;
+  background: #f4f4f4;
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+
+.custom-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+}

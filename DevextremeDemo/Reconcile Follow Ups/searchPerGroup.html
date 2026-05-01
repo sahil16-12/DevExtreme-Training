@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="../../Content/dx.common.css" />
+    <link rel="stylesheet" href="../../Content/dx.light.css" />
+
+    <script src="../../Scripts/jquery-3.5.1.js"></script>
+    <script src="../../Scripts/dx.all.js"></script>
+</head>
+
+<body>
+    <div id="dropDownBox"></div>
+
+    <script>
+        $(function () {
+
+            var groupedData = [
+                {
+                    key: "Fruits",
+                    items: [
+                        { id: 1, name: "Apple" },
+                        { id: 2, name: "Mango" }
+                    ]
+                },
+                {
+                    key: "Vegetables",
+                    items: [
+                        { id: 3, name: "Carrot" },
+                        { id: 4, name: "Potato" }
+                    ]
+                }
+            ];
+
+            $("#dropDownBox").dxDropDownBox({
+                dataSource: groupedData,
+                valueExpr: "id",
+                displayExpr: "name",
+
+                contentTemplate: function (e) {
+                    const container = $("<div>");
+
+                    groupedData.forEach(group => {
+
+                        // GROUP HEADER
+                        const header = $("<div>")
+                            .text(group.key)
+                            .css({
+                                fontWeight: "bold",
+                                padding: "5px",
+                                background: "#f0f0f0"
+                            });
+
+                        // SEARCH BOX PER GROUP
+                        const searchBox = $("<div>").dxTextBox({
+                            placeholder: "Search in " + group.key,
+                            onValueChanged: function (args) {
+                                renderItems(group, args.value);
+                            }
+                        });
+
+
+
+                        // ITEMS CONTAINER
+                        const itemsContainer = $("<div>");
+
+                        function renderItems(group, searchText = "") {
+                            itemsContainer.empty();
+
+                            const filtered = group.items.filter(item =>
+                                item.name.toLowerCase().includes(searchText.toLowerCase())
+                            );
+
+                            filtered.forEach(item => {
+                                const itemDiv = $("<div>")
+                                    .text(item.name)
+                                    .css({
+                                        padding: "5px",
+                                        cursor: "pointer"
+                                    })
+                                    .on("click", function () {
+                                        e.component.option("value", item.id);
+                                        e.component.close();
+                                    });
+
+                                itemsContainer.append(itemDiv);
+                            });
+                        }
+
+
+
+                        // INITIAL RENDER
+                        renderItems(group);
+
+                        container.append(header);
+                        container.append(searchBox);
+                        container.append(itemsContainer);
+                    });
+
+                    return container;
+                },
+
+                placeholder: "Select item",
+                showClearButton: true
+            });
+
+        });
+    </script>
+</body>
+
+</html>

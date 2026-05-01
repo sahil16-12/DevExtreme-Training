@@ -1,0 +1,12 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+#gridContainer {
+  height: 600px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
